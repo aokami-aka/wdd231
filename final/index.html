@@ -11,7 +11,8 @@
     <meta property="og:title" content="CineScope | Discover Movies and TV Series">
     <meta property="og:description" content="Explore movies, television series, trending titles, and entertainment recommendations.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="images/social-preview.jpg">
+    <meta property="og:image" content="https://aokami-aka.github.io/wdd231/final/images/social-preview.jpg">
+    <meta property="og:url" content="https://aokami-aka.github.io/wdd231/final/index.html">
 
     <title>CineScope | Discover Movies and TV Series</title>
 
@@ -40,8 +41,7 @@
             type="button"
             aria-label="Open navigation menu"
             aria-expanded="false"
-            aria-controls="primary-navigation"
-        >
+            aria-controls="primary-navigation">
             ☰
         </button>
 
@@ -66,6 +66,11 @@
                     Explore catalog
                 </a>
             </div>
+
+            <img
+                class="hero-image"
+                src="images/cinescope-feature.svg"
+                alt="Illustration of a cinema screen surrounded by film reels">
         </section>
 
         <section class="content-section">
@@ -113,6 +118,18 @@
                 <p class="loading-message">Loading popular series...</p>
             </div>
         </section>
+
+        <!-- Title details modal -->
+        <dialog id="title-dialog" class="title-dialog">
+            <div id="modal-content"></div>
+            <button
+                id="close-dialog"
+                class="modal-close"
+                type="button"
+                aria-label="Close details">
+                ×
+            </button>
+        </dialog>
     </main>
 
     <footer class="site-footer">

@@ -1,0 +1,60 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-labelledby="title desc">
+    <title id="title">CineScope cinema illustration</title>
+    <desc id="desc">A stylized cinema screen with film reels and decorative stars.</desc>
+
+    <defs>
+        <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2dd4bf"/>
+            <stop offset="100%" stop-color="#183b4e"/>
+        </linearGradient>
+        <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#263449"/>
+            <stop offset="100%" stop-color="#101827"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="600" height="420" rx="28" fill="url(#background)"/>
+
+    <circle cx="80" cy="65" r="4" fill="#f5b942"/>
+    <circle cx="520" cy="85" r="5" fill="#2dd4bf"/>
+    <circle cx="480" cy="340" r="4" fill="#f5b942"/>
+    <circle cx="110" cy="330" r="5" fill="#2dd4bf"/>
+
+    <rect x="105" y="65" width="390" height="250" rx="18"
+          fill="#0b1220" stroke="#2dd4bf" stroke-width="8"/>
+
+    <rect x="125" y="85" width="350" height="210" rx="10"
+          fill="url(#screen)"/>
+
+    <path d="M125 240 L230 140 L300 205 L365 125 L475 245 L475 295 L125 295Z"
+          fill="#183b4e" opacity="0.9"/>
+
+    <path d="M125 265 L235 195 L310 255 L390 185 L475 260 L475 295 L125 295Z"
+          fill="#101827" opacity="0.85"/>
+
+    <circle cx="300" cy="155" r="36" fill="#f5b942" opacity="0.95"/>
+    <path d="M300 125 L308 148 L332 148 L313 163 L320 187 L300 173 L280 187 L287 163 L268 148 L292 148Z"
+          fill="#fff2c8"/>
+
+    <rect x="270" y="315" width="60" height="18" rx="5" fill="#2dd4bf"/>
+    <path d="M220 335 H380 L400 355 H200Z" fill="#263449"/>
+
+    <g transform="translate(65 190)">
+        <circle cx="0" cy="0" r="38" fill="#f5b942"/>
+        <circle cx="0" cy="0" r="11" fill="#101827"/>
+        <circle cx="-19" cy="-19" r="7" fill="#101827"/>
+        <circle cx="19" cy="-19" r="7" fill="#101827"/>
+        <circle cx="-19" cy="19" r="7" fill="#101827"/>
+        <circle cx="19" cy="19" r="7" fill="#101827"/>
+    </g>
+
+    <g transform="translate(535 230)">
+        <circle cx="0" cy="0" r="38" fill="#2dd4bf"/>
+        <circle cx="0" cy="0" r="11" fill="#101827"/>
+        <circle cx="-19" cy="-19" r="7" fill="#101827"/>
+        <circle cx="19" cy="-19" r="7" fill="#101827"/>
+        <circle cx="-19" cy="19" r="7" fill="#101827"/>
+        <circle cx="19" cy="19" r="7" fill="#101827"/>
+    </g>
+</svg>

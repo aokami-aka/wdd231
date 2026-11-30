@@ -212,3 +212,133 @@ a:hover {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Homepage title card actions */
+.title-card .details-button,
+.title-card .save-button {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.65rem 0.8rem;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.title-card .details-button {
+    color: var(--background);
+    background: var(--primary);
+}
+
+.title-card .details-button:hover {
+    background: #5eead4;
+}
+
+.title-card .save-button {
+    color: var(--background);
+    background: var(--secondary);
+}
+
+.title-card .save-button:hover {
+    background: #facc63;
+}
+
+.title-card .save-button:disabled {
+    color: var(--muted);
+    background: var(--surface-light);
+    cursor: not-allowed;
+}
+
+.title-card button:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+/* Homepage hero illustration */
+.hero-image {
+    display: block;
+    width: min(100%, 420px);
+    height: auto;
+    margin: 1.5rem auto;
+}
+
+
+/* Shared title details dialog */
+.title-dialog {
+    position: fixed;
+    width: min(900px, calc(100% - 2rem));
+    max-width: 900px;
+    max-height: 90vh;
+    padding: 1.5rem;
+    overflow-y: auto;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+.title-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+#modal-content {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+#modal-content .modal-poster {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+#modal-content h2,
+#modal-content h3 {
+    color: var(--text);
+    font-family: "Poppins", sans-serif;
+}
+
+#modal-content p {
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+.title-dialog .modal-close {
+    position: sticky;
+    float: right;
+    top: 0;
+    margin-top: -0.5rem;
+    margin-right: -0.5rem;
+    width: 36px;
+    height: 36px;
+    color: var(--text);
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .title-dialog {
+        padding: 1rem;
+    }
+
+    #modal-content {
+        grid-template-columns: 1fr;
+    }
+
+    #modal-content .modal-poster {
+        width: min(220px, 75%);
+        margin: 0 auto;
+    }
+}
