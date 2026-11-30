@@ -1,0 +1,390 @@
+/* Watchlist hero */
+.watchlist-hero {
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    padding: 3rem 5%;
+    background:
+        linear-gradient(90deg, rgba(16, 24, 39, 0.98), rgba(16, 24, 39, 0.72)),
+        radial-gradient(circle at 80% 30%, #28596e, #101827 65%);
+    border-bottom: 1px solid var(--border);
+}
+
+.watchlist-hero-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.watchlist-hero h1 {
+    margin: 0.4rem 0 0.8rem;
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.watchlist-hero-content > p:last-child {
+    max-width: 600px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.watchlist-section,
+.recommendations-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 5%;
+}
+
+.recommendations-section {
+    border-top: 1px solid var(--border);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-heading h2 {
+    margin: 0.3rem 0;
+    font-family: "Poppins", sans-serif;
+}
+
+.section-description {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.results-count {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.status-message {
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 1rem 0;
+}
+
+/* Empty state */
+.empty-state-link {
+    display: inline-block;
+    padding: 1rem 1.2rem;
+    color: var(--primary);
+    background: var(--surface);
+    border: 1px dashed var(--primary);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.empty-state-link:hover {
+    background: var(--surface-light);
+}
+
+/* Card actions */
+.title-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.title-card-content h3 {
+    margin: 0.2rem 0;
+}
+
+.title-year,
+.title-rating,
+.title-category {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.title-rating {
+    color: var(--secondary);
+}
+
+.details-button,
+.save-button,
+.remove-button {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.details-button {
+    margin-top: 0.4rem;
+    color: var(--background);
+    background: var(--primary);
+}
+
+.details-button:hover {
+    background: #5eead4;
+}
+
+.save-button {
+    color: var(--background);
+    background: var(--secondary);
+}
+
+.save-button:hover {
+    background: #facc63;
+}
+
+.save-button:disabled {
+    color: var(--muted);
+    background: var(--surface-light);
+    cursor: not-allowed;
+}
+
+.remove-button {
+    color: var(--text);
+    background: #8b3545;
+}
+
+.remove-button:hover {
+    background: #a94355;
+}
+
+.details-button:focus-visible,
+.save-button:focus-visible,
+.remove-button:focus-visible,
+.empty-state-link:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+.poster-placeholder {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    color: var(--muted);
+    background: var(--surface-light);
+    text-align: center;
+}
+
+/* Responsive spacing */
+@media (max-width: 500px) {
+    .watchlist-hero {
+        min-height: 230px;
+        padding: 2.5rem 5%;
+    }
+
+    .watchlist-section,
+    .recommendations-section {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+}
+
+
+/* ========================================
+   COMPACT WATCHLIST AND RECOMMENDATION CARDS
+======================================== */
+
+.watchlist-section .title-grid,
+.recommendations-section .title-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.watchlist-section .title-card,
+.recommendations-section .title-card {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+/* Square poster area */
+.watchlist-section .poster-container,
+.recommendations-section .poster-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--surface-light);
+}
+
+.watchlist-section .poster-container img,
+.recommendations-section .poster-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+/* More compact card information */
+.watchlist-section .title-card-content,
+.recommendations-section .title-card-content {
+    padding: 0.75rem;
+    gap: 0.35rem;
+}
+
+.watchlist-section .title-card-content h3,
+.recommendations-section .title-card-content h3 {
+    font-size: 0.95rem;
+    line-height: 1.35;
+    margin: 0 0 0.2rem;
+}
+
+.watchlist-section .title-year,
+.watchlist-section .title-rating,
+.watchlist-section .title-category,
+.recommendations-section .title-year,
+.recommendations-section .title-rating,
+.recommendations-section .title-category {
+    font-size: 0.78rem;
+}
+
+.watchlist-section .details-button,
+.watchlist-section .remove-button,
+.recommendations-section .details-button,
+.recommendations-section .save-button {
+    padding: 0.6rem;
+    margin-top: 0.35rem;
+}
+
+/* Smaller screens */
+@media (max-width: 480px) {
+    .watchlist-section .title-grid,
+    .recommendations-section .title-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    .watchlist-section .title-card-content,
+    .recommendations-section .title-card-content {
+        padding: 0.6rem;
+    }
+
+    .watchlist-section .title-card-content h3,
+    .recommendations-section .title-card-content h3 {
+        font-size: 0.85rem;
+    }
+}
+
+/* ========================================
+   DETAILS MODAL
+======================================== */
+
+.title-dialog {
+    width: min(900px, calc(100% - 2rem));
+    max-width: 900px;
+    max-height: 90vh;
+    padding: 1.5rem;
+    overflow-y: auto;
+
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+.title-dialog[open] {
+    display: block;
+}
+
+.title-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+#modal-content {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* Modal poster */
+#modal-content > img:first-child {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: var(--background);
+}
+
+/* Modal text */
+#modal-content h2,
+#modal-content h3 {
+    color: var(--text);
+    font-family: "Poppins", sans-serif;
+    margin-top: 0;
+}
+
+#modal-content p {
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+/* Modal close button */
+.title-dialog .modal-close {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.75rem;
+    width: 36px;
+    height: 36px;
+
+    color: var(--text);
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.title-dialog .modal-close:hover {
+    background: #8b3545;
+}
+
+/* Modal action buttons */
+#modal-content button {
+    cursor: pointer;
+}
+
+/* Responsive modal */
+@media (max-width: 600px) {
+    .title-dialog {
+        padding: 1rem;
+        max-height: 92vh;
+    }
+
+    #modal-content {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    #modal-content > img:first-child {
+        width: min(220px, 75%);
+        max-height: 300px;
+        margin: 0 auto;
+    }
+}

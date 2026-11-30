@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Discover popular movies, trending television series, and your next favorite entertainment on CineScope.">
+    <meta name="author" content="Victor Santos">
+
+    <meta property="og:title" content="CineScope | Discover Movies and TV Series">
+    <meta property="og:description" content="Explore movies, television series, trending titles, and entertainment recommendations.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/social-preview.jpg">
+
+    <title>CineScope | Discover Movies and TV Series</title>
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/larger.css">
+
+    <script type="module" src="scripts/main.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html" aria-label="CineScope home">
+            <span class="logo-icon" aria-hidden="true">◉</span>
+            <span>CineScope</span>
+        </a>
+
+        <button
+            id="menu-button"
+            class="menu-button"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+        >
+            ☰
+        </button>
+
+        <nav id="primary-navigation" class="primary-navigation">
+            <a href="index.html" aria-current="page">Discover</a>
+            <a href="catalog.html">Movies &amp; TV Series</a>
+            <a href="watchlist.html">Watchlist</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">YOUR ENTERTAINMENT GUIDE</p>
+                <h1>Discover your next favorite</h1>
+                <p>
+                    Explore movies and television series,
+                    discover trending titles, and find
+                    something worth watching.
+                </p>
+                <a class="primary-button" href="catalog.html">
+                    Explore catalog
+                </a>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EXPLORE WHAT'S POPULAR</p>
+                    <h2>Trending this week</h2>
+                </div>
+                <a href="catalog.html">See all titles →</a>
+            </div>
+
+            <div id="trending-grid" class="title-grid">
+                <p class="loading-message">Loading trending titles...</p>
+            </div>
+
+            <p id="trending-error" class="error-message" role="alert" hidden>
+                We couldn't load the titles. Please try again later.
+            </p>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MORE TO EXPLORE</p>
+                    <h2>Popular movies</h2>
+                </div>
+                <a href="catalog.html?type=movie">See all movies →</a>
+            </div>
+
+            <div id="movie-grid" class="title-grid">
+                <p class="loading-message">Loading popular movies...</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BINGE-WORTHY STORIES</p>
+                    <h2>Popular TV series</h2>
+                </div>
+                <a href="catalog.html?type=tv">See all series →</a>
+            </div>
+
+            <div id="tv-grid" class="title-grid">
+                <p class="loading-message">Loading popular series...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="logo" href="index.html">CineScope</a>
+
+        <nav aria-label="Footer navigation">
+            <a href="attributions.html">Attributions</a>
+            <a href="form-action.html">Contact</a>
+        </nav>
+
+        <p>&copy; <span id="current-year"></span> CineScope</p>
+    </footer>
+</body>
+</html>

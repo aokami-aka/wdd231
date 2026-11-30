@@ -1,0 +1,33 @@
+
+@media screen and (min-width: 700px) {
+    .menu-button {
+        display: none;
+    }
+
+    .primary-navigation {
+        display: flex;
+        flex-basis: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .title-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+}
+
+@media screen and (min-width: 1000px) {
+    .title-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .content-section {
+        padding-right: 7%;
+        padding-left: 7%;
+    }
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Browse and search movies and television series on CineScope. Filter by genre and discover your next favorite title.">
+    <meta name="author" content="Victor Santos">
+
+    <meta property="og:title" content="CineScope | Movies and TV Series Catalog">
+    <meta property="og:description" content="Explore our movie and television series catalog.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/social-preview.jpg">
+
+    <title>CineScope | Movies and TV Series Catalog</title>
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/larger.css">
+    <link rel="stylesheet" href="styles/catalog.css">
+
+    <script type="module" src="scripts/catalog.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html" aria-label="CineScope home">
+            <span class="logo-icon" aria-hidden="true">◉</span>
+            <span>CineScope</span>
+        </a>
+
+        <button
+            id="menu-button"
+            class="menu-button"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation">
+            ☰
+        </button>
+
+        <nav id="primary-navigation" class="primary-navigation">
+            <a href="index.html">Discover</a>
+            <a href="catalog.html" aria-current="page">Movies &amp; TV Series</a>
+            <a href="watchlist.html">Watchlist</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="catalog-hero">
+            <p class="eyebrow">THE CINESCOPE COLLECTION</p>
+            <h1>Explore Movies &amp; TV Series</h1>
+            <p>Find your next favorite story.</p>
+        </section>
+
+        <section class="catalog-section">
+            <form id="search-form" class="catalog-controls">
+                <label for="search-input">Search titles</label>
+
+                <div class="search-row">
+                    <input
+                        type="search"
+                        id="search-input"
+                        name="query"
+                        placeholder="Search movies and TV series..."
+                        autocomplete="off">
+
+                    <button class="primary-button" type="submit">
+                        Search
+                    </button>
+                </div>
+
+                <div class="filter-row">
+                    <label for="type-filter">Category</label>
+                    <select id="type-filter" name="type">
+                        <option value="all">All titles</option>
+                        <option value="movie">Movies</option>
+                        <option value="tv">TV Series</option>
+                    </select>
+
+                    <label for="genre-filter">Genre</label>
+                    <select id="genre-filter" name="genre">
+                        <option value="all">All genres</option>
+                    </select>
+
+                    <button id="clear-filters" type="button" class="secondary-button">
+                        Clear filters
+                    </button>
+                </div>
+            </form>
+
+            <div class="catalog-results-heading">
+                <h2 id="results-heading">Popular titles</h2>
+                <p id="results-count" aria-live="polite"></p>
+            </div>
+
+            <div id="catalog-grid" class="title-grid">
+                <p class="loading-message">Loading titles...</p>
+            </div>
+
+            <p id="catalog-error" class="error-message" role="alert" hidden>
+                We couldn't load the catalog. Please try again.
+            </p>
+
+            <nav class="pagination" aria-label="Catalog pages">
+                <button id="previous-page" class="secondary-button" type="button" disabled>
+                    Previous
+                </button>
+
+                <span id="page-number" aria-live="polite">Page 1</span>
+
+                <button id="next-page" class="secondary-button" type="button">
+                    Next
+                </button>
+            </nav>
+        </section>
+
+        <dialog id="title-dialog" class="title-dialog">
+            <div class="dialog-header">
+                <span>Title details</span>
+                <button id="close-dialog" type="button" aria-label="Close details">
+                    &times;
+                </button>
+            </div>
+
+            <div id="modal-content"></div>
+        </dialog>
+    </main>
+
+    <footer class="site-footer">
+        <a class="logo" href="index.html">CineScope</a>
+
+        <nav aria-label="Footer navigation">
+            <a href="attributions.html">Attributions</a>
+            <a href="form-action.html">Contact</a>
+        </nav>
+
+        <p>&copy; <span id="current-year"></span> CineScope</p>
+    </footer>
+</body>
+</html>

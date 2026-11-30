@@ -1,0 +1,267 @@
+.catalog-hero {
+    padding: 3rem 5%;
+    background: linear-gradient(120deg, var(--surface-light), var(--background));
+    text-align: center;
+}
+
+.catalog-hero h1 {
+    margin: .5rem 0;
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+.catalog-hero > p:last-child {
+    color: var(--muted);
+}
+
+.catalog-section {
+    padding: 2rem 5%;
+}
+
+.catalog-controls {
+    display: grid;
+    gap: .8rem;
+    margin-bottom: 2rem;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: .7rem;
+    background: var(--surface);
+}
+
+.catalog-controls label {
+    font-weight: 600;
+}
+
+.search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.catalog-controls input,
+.catalog-controls select {
+    width: 100%;
+    padding: .8rem;
+    border: 1px solid var(--border);
+    border-radius: .4rem;
+    background: var(--surface-light);
+    color: var(--text);
+    font: inherit;
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .6rem;
+    align-items: center;
+}
+
+.primary-button,
+.secondary-button {
+    padding: .7rem 1rem;
+    border: 0;
+    border-radius: .4rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.primary-button {
+    background: var(--primary);
+    color: var(--background);
+}
+
+.secondary-button {
+    border: 1px solid var(--border);
+    background: var(--surface-light);
+    color: var(--text);
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    filter: brightness(1.12);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.catalog-results-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin: 2rem 0 1rem;
+}
+
+.catalog-results-heading h2 {
+    font-family: "Poppins", sans-serif;
+}
+
+.catalog-results-heading p {
+    color: var(--muted);
+}
+
+.catalog-section .title-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card-information {
+    padding: .7rem;
+}
+
+.card-information h3 {
+    margin: 0 0 .4rem;
+    font-family: "Poppins", sans-serif;
+    font-size: 1rem;
+}
+
+.card-information p {
+    margin: .25rem 0;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.card-information button {
+    width: 100%;
+    margin-top: .8rem;
+}
+
+.poster-placeholder {
+    min-height: 180px;
+    background: var(--surface-light);
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.pagination span {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.title-dialog {
+    width: min(90%, 800px);
+    max-height: 90vh;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: .8rem;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.title-dialog::backdrop {
+    background: rgb(0 0 0 / 75%);
+    backdrop-filter: blur(4px);
+}
+
+.dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .8rem 1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+}
+
+.dialog-header button {
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.modal-backdrop {
+    min-height: 140px;
+    background-position: center;
+    background-size: cover;
+}
+
+.modal-details {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.2rem;
+}
+
+.modal-poster {
+    width: min(180px, 100%);
+    border-radius: .5rem;
+}
+
+.modal-information h2 {
+    font-family: "Poppins", sans-serif;
+}
+
+.modal-information h3 {
+    margin-bottom: .2rem;
+    color: var(--primary);
+}
+
+.modal-information p {
+    color: var(--muted);
+}
+
+.modal-rating {
+    color: var(--secondary) !important;
+    font-weight: 700;
+}
+
+.modal-information .primary-button {
+    margin-top: 1rem;
+}
+
+@media screen and (min-width: 600px) {
+    .filter-row {
+        grid-template-columns: auto minmax(120px, 1fr) auto minmax(120px, 1fr);
+    }
+
+    .filter-row button {
+        grid-column: 1 / -1;
+    }
+
+    .catalog-section .title-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .modal-details {
+        grid-template-columns: 180px 1fr;
+    }
+}
+
+@media screen and (min-width: 1000px) {
+    .catalog-section .title-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .catalog-section {
+        padding-right: 7%;
+        padding-left: 7%;
+    }
+
+    .filter-row {
+        grid-template-columns: auto minmax(150px, 1fr) auto minmax(150px, 1fr) auto;
+    }
+
+    .filter-row button {
+        grid-column: auto;
+    }
+}

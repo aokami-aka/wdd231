@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Watchlist | CineScope</title>
+    <meta name="description" content="Manage your CineScope watchlist and discover movie and TV recommendations.">
+    <meta name="author" content="Victor Santos">
+
+    <meta property="og:title" content="My Watchlist | CineScope">
+    <meta property="og:description" content="Keep track of the movies and TV shows you want to watch.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/social-preview.jpg">
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/larger.css">
+    <link rel="stylesheet" href="styles/watchlist.css">
+
+    <script type="module" src="scripts/watchlist.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html" aria-label="CineScope home">
+            <span class="logo-symbol">◉</span>
+            <span>CineScope</span>
+        </a>
+
+        <button
+            id="menu-button"
+            class="menu-button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation">
+            ☰
+        </button>
+
+        <nav id="primary-navigation" class="primary-navigation" aria-label="Main navigation">
+            <a href="index.html">Discover</a>
+            <a href="catalog.html">Movies &amp; TV Shows</a>
+            <a href="watchlist.html" aria-current="page">My Watchlist</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="watchlist-hero">
+            <div class="watchlist-hero-content">
+                <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+                <h1>My Watchlist</h1>
+                <p>
+                    Keep track of the stories you want to experience.
+                    Save your favorites and find your next movie night.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section watchlist-section" aria-labelledby="saved-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION</p>
+                    <h2 id="saved-heading">Saved Titles</h2>
+                </div>
+                <span id="watchlist-count" class="results-count">0 titles</span>
+            </div>
+
+            <p id="watchlist-message" class="status-message" aria-live="polite"></p>
+
+            <div id="watchlist-grid" class="title-grid"></div>
+        </section>
+
+        <section class="content-section recommendations-section" aria-labelledby="recommendations-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PICKED FOR YOUR NEXT WATCH</p>
+                    <h2 id="recommendations-heading">Recommended for You</h2>
+                    <p class="section-description">
+                        Discover popular titles, with recommendations influenced by your saved genres.
+                    </p>
+                </div>
+            </div>
+
+            <p id="recommendations-message" class="status-message" aria-live="polite">
+                Loading recommendations...
+            </p>
+
+            <div id="recommendations-grid" class="title-grid"></div>
+        </section>
+
+        <dialog id="title-dialog" class="title-dialog">
+            <div id="modal-content"></div>
+            <button id="close-dialog" class="modal-close" aria-label="Close details">×</button>
+        </dialog>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; <span id="current-year"></span> CineScope. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="attributions.html">Attributions</a>
+                <a href="form-action.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
