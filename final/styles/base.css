@@ -392,7 +392,7 @@ a:hover {
 .tmdb-notice {
     margin: 1.5rem 0;
     padding: 1rem;
-    color: var(--text) !important;
+    color: var(--text);
     background: var(--surface-light);
     border-left: 4px solid var(--primary);
     border-radius: 5px;
@@ -419,4 +419,45 @@ a:hover {
 .attribution-card a:focus-visible {
     outline: 3px solid var(--secondary);
     outline-offset: 4px;
+}
+
+
+/* Attribution page interactive elements */
+.acknowledgment {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: var(--surface-light);
+    border-radius: 8px;
+}
+
+.acknowledgment label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.acknowledgment input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+}
+
+#acknowledgment-status,
+#api-status {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+}
+
+#api-status.success-message {
+    color: var(--primary);
+}
+
+#api-status.error-message {
+    color: #f87171;
+}
+
+#about-project-dialog .modal-information {
+    padding: 1rem;
 }

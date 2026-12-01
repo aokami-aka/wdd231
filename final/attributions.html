@@ -7,7 +7,7 @@
     <meta name="description" content="Explore the sources, credits, and acknowledgments behind the CineScope movie and TV series guide.">
     <meta name="author" content="Victor Santos">
 
-    <meta property="og:title" content="Attributions | CineScope">
+    <meta property="og:title" content="CineScope | Sources and Attributions">
     <meta property="og:description" content="Learn about the data, services, fonts, and original assets used to create CineScope.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://aokami-aka.github.io/wdd231/final/images/social-preview.jpg">
@@ -67,6 +67,39 @@
                 </a>
             </div>
         </section>
+
+
+        <section class="content-section attribution-content">
+            <div class="attribution-card">
+                <h2>About this project</h2>
+
+                <p>
+                    CineScope is an educational project developed
+                    for WDD 231. It uses external services to provide
+                    movie and television information.
+                </p>
+
+                <button
+                    class="primary-button"
+                    id="about-project-button"
+                    type="button">
+                    Learn more about CineScope
+                </button>
+
+                <div class="acknowledgment">
+                    <label>
+                        <input type="checkbox" id="attribution-acknowledgment">
+                        I have reviewed the sources and attributions.
+                    </label>
+                    <p id="acknowledgment-status" aria-live="polite"></p>
+                </div>
+
+                <p id="api-status" aria-live="polite">
+                    Checking TMDB connection...
+                </p>
+            </div>
+        </section>
+
 
         <section class="content-section attribution-content">
             <div class="section-heading">
@@ -197,6 +230,37 @@
                 </ul>
             </article>
         </section>
+    
+        <dialog id="about-project-dialog" class="title-dialog">
+            <div class="modal-information">
+                <h2>About CineScope</h2>
+
+                <p>
+                    CineScope is a student project created to demonstrate
+                    responsive web design, JavaScript modules, API
+                    integration, asynchronous programming, and browser
+                    storage.
+                </p>
+
+                <p>
+                    Movie and television information is provided by
+                    The Movie Database (TMDB).
+                </p>
+
+                <p>
+                    This product uses the TMDB API but is not endorsed
+                    or certified by TMDB.
+                </p>
+
+                <button
+                    id="close-about-dialog"
+                    class="primary-button"
+                    type="button">
+                    Close
+                </button>
+            </div>
+        </dialog>
+
     </main>
 
     <footer class="site-footer">
