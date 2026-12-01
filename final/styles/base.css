@@ -461,3 +461,105 @@ a:hover {
 #about-project-dialog .modal-information {
     padding: 1rem;
 }
+
+
+/* ========================================
+   CONTACT AND FORM ACTION PAGE
+======================================== */
+
+.contact-section {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 2.5rem 5%;
+}
+
+.contact-form {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.form-field {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.form-field label {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 0.85rem;
+    color: var(--text);
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.form-field textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.contact-form .primary-button {
+    justify-self: start;
+    border: none;
+    cursor: pointer;
+}
+
+.submission-result {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 2.5rem 5%;
+}
+
+.submitted-data {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.submitted-data div {
+    padding: 1rem;
+    background: var(--surface-light);
+    border-radius: 8px;
+}
+
+.submitted-data dt {
+    margin-bottom: 0.4rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.submitted-data dd {
+    margin: 0;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.submission-result .primary-button {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.contact-form [hidden],
+.submission-result[hidden] {
+    display: none;
+}

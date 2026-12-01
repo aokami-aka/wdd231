@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Contact CineScope with questions, suggestions, or feedback about the movie and television guide.">
+    <meta name="author" content="Victor Santos">
+
+    <meta property="og:title" content="Contact CineScope | Questions and Feedback">
+    <meta property="og:description" content="Share your questions, suggestions, and feedback with the CineScope project.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://aokami-aka.github.io/wdd231/final/images/social-preview.jpg">
+    <meta property="og:url" content="https://aokami-aka.github.io/wdd231/final/form-action.html">
+
+    <title>Contact CineScope | Questions and Feedback</title>
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/larger.css">
+
+    <script type="module" src="scripts/form-action.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html" aria-label="CineScope home">
+            <span class="logo-icon" aria-hidden="true">◉</span>
+            <span>CineScope</span>
+        </a>
+
+        <button
+            id="menu-button"
+            class="menu-button"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation">
+            ☰
+        </button>
+
+        <nav id="primary-navigation" class="primary-navigation" aria-label="Main navigation">
+            <a href="index.html">Discover</a>
+            <a href="catalog.html">Movies &amp; TV Series</a>
+            <a href="watchlist.html">Watchlist</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">WE'D LOVE TO HEAR FROM YOU</p>
+                <h1>Contact CineScope</h1>
+                <p>
+                    Have a question, suggestion, or feedback?
+                    Send us a message using the form below.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section contact-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GET IN TOUCH</p>
+                    <h2>Send us a message</h2>
+                </div>
+            </div>
+
+            <form
+                id="contact-form"
+                class="contact-form"
+                action="form-action.html"
+                method="get">
+
+                <div class="form-field">
+                    <label for="visitor-name">Your name</label>
+                    <input
+                        type="text"
+                        id="visitor-name"
+                        name="name"
+                        autocomplete="name"
+                        minlength="2"
+                        maxlength="60"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label for="visitor-email">Email address</label>
+                    <input
+                        type="email"
+                        id="visitor-email"
+                        name="email"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label for="message-subject">Subject</label>
+                    <select
+                        id="message-subject"
+                        name="subject"
+                        required>
+                        <option value="">Select a subject</option>
+                        <option value="General question">General question</option>
+                        <option value="Suggestion">Suggestion</option>
+                        <option value="Bug report">Bug report</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="visitor-message">Your message</label>
+                    <textarea
+                        id="visitor-message"
+                        name="message"
+                        rows="6"
+                        minlength="10"
+                        maxlength="1000"
+                        required></textarea>
+                </div>
+
+                <button class="primary-button" type="submit">
+                    Send message
+                </button>
+            </form>
+        </section>
+
+        <section
+            id="submission-result"
+            class="content-section submission-result"
+            aria-live="polite"
+            hidden>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FORM SUBMISSION</p>
+                    <h2>Message received</h2>
+                </div>
+            </div>
+
+            <div class="attribution-card">
+                <p>
+                    Thank you for contacting CineScope.
+                    Here is a summary of the information you submitted:
+                </p>
+
+                <dl class="submitted-data">
+                    <div>
+                        <dt>Name</dt>
+                        <dd id="result-name"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Email</dt>
+                        <dd id="result-email"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Subject</dt>
+                        <dd id="result-subject"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Message</dt>
+                        <dd id="result-message"></dd>
+                    </div>
+                </dl>
+
+                <a class="primary-button" href="form-action.html">
+                    Send another message
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="logo" href="index.html">CineScope</a>
+
+        <nav aria-label="Footer navigation">
+            <a href="attributions.html">Attributions</a>
+            <a href="form-action.html" aria-current="page">Contact</a>
+        </nav>
+
+        <p>&copy; <span id="current-year"></span> CineScope</p>
+    </footer>
+</body>
+</html>
