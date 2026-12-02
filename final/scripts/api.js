@@ -1,4 +1,3 @@
-
 import { API_KEY, API_BASE_URL } from "./config.js";
 
 /**
