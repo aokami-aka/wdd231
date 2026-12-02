@@ -60,6 +60,14 @@
                     Have a question, suggestion, or feedback?
                     Send us a message using the form below.
                 </p>
+
+                <img
+                    class="hero-image"
+                    src="images/cinescope-feature.svg"
+                    alt="CineScope illustration featuring a cinema screen and film reels"
+                    width="600"
+                    height="420"
+                    loading="lazy">
             </div>
         </section>
 
@@ -128,54 +136,88 @@
                     Send message
                 </button>
             </form>
-        </section>
 
-        <section
-            id="submission-result"
-            class="content-section submission-result"
-            aria-live="polite"
-            hidden>
+            <section
+                id="submission-result"
+                class="submission-result"
+                aria-live="polite"
+                hidden>
 
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">FORM SUBMISSION</p>
-                    <h2>Message received</h2>
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">FORM SUBMISSION</p>
+                        <h2>Message received</h2>
+                    </div>
                 </div>
-            </div>
 
+                <div class="attribution-card">
+                    <p>
+                        Thank you for contacting CineScope.
+                        Here is a summary of the information you submitted:
+                    </p>
+
+                    <dl class="submitted-data">
+                        <div>
+                            <dt>Name</dt>
+                            <dd id="result-name"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Email</dt>
+                            <dd id="result-email"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Subject</dt>
+                            <dd id="result-subject"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Message</dt>
+                            <dd id="result-message"></dd>
+                        </div>
+                    </dl>
+
+                    <a
+                        id="another-message"
+                        class="primary-button"
+                        href="form-action.html">
+                        Send another message
+                    </a>
+                </div>
+            </section>
+        </section>
+
+        <section class="content-section" aria-labelledby="connection-heading">
             <div class="attribution-card">
-                <p>
-                    Thank you for contacting CineScope.
-                    Here is a summary of the information you submitted:
+                <h2 id="connection-heading">CineScope API Status</h2>
+                <p id="api-status" role="status">
+                    Checking TMDB connection...
                 </p>
-
-                <dl class="submitted-data">
-                    <div>
-                        <dt>Name</dt>
-                        <dd id="result-name"></dd>
-                    </div>
-
-                    <div>
-                        <dt>Email</dt>
-                        <dd id="result-email"></dd>
-                    </div>
-
-                    <div>
-                        <dt>Subject</dt>
-                        <dd id="result-subject"></dd>
-                    </div>
-
-                    <div>
-                        <dt>Message</dt>
-                        <dd id="result-message"></dd>
-                    </div>
-                </dl>
-
-                <a class="primary-button" href="form-action.html">
-                    Send another message
-                </a>
             </div>
         </section>
+
+        <dialog id="confirmation-dialog" class="title-dialog">
+            <button
+                id="close-confirmation"
+                class="modal-close"
+                type="button"
+                aria-label="Close confirmation dialog">
+                &times;
+            </button>
+
+            <div id="confirmation-content">
+                <h2>Thank you!</h2>
+                <p>
+                    Your form information has been received and displayed
+                    on this demonstration page.
+                </p>
+                <p>
+                    This is an academic project. No message has actually
+                    been sent to a server or email address.
+                </p>
+            </div>
+        </dialog>
     </main>
 
     <footer class="site-footer">
@@ -187,10 +229,10 @@
         </nav>
 
         <a
-        href="YOUR_PUBLIC_VIDEO_URL"
-        target="_blank"
-        rel="noopener noreferrer">
-        Project Demonstration Video
+            href="https://drive.google.com/file/d/1q7axGl3nsYjgQHL0SyOgn_SHTiBGoLQl/view?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer">
+            Project Demonstration Video
         </a>
 
         <p>&copy; <span id="current-year"></span> CineScope</p>
