@@ -1,3 +1,4 @@
+
 .catalog-hero {
     padding: 3rem 5%;
     background: linear-gradient(120deg, var(--surface-light), var(--background));
@@ -69,11 +70,6 @@
     font: inherit;
     font-weight: 600;
     cursor: pointer;
-}
-
-.primary-button {
-    background: var(--primary);
-    color: var(--background);
 }
 
 .secondary-button {
@@ -152,22 +148,7 @@ button:disabled {
     font-size: .9rem;
 }
 
-.title-dialog {
-    width: min(90%, 800px);
-    max-height: 90vh;
-    padding: 0;
-    overflow-y: auto;
-    border: 1px solid var(--border);
-    border-radius: .8rem;
-    background: var(--surface);
-    color: var(--text);
-}
-
-.title-dialog::backdrop {
-    background: rgb(0 0 0 / 75%);
-    backdrop-filter: blur(4px);
-}
-
+/* Catalog-specific modal content */
 .dialog-header {
     position: sticky;
     top: 0;
@@ -221,7 +202,7 @@ button:disabled {
 }
 
 .modal-rating {
-    color: var(--secondary) !important;
+    color: var(--secondary);
     font-weight: 700;
 }
 
