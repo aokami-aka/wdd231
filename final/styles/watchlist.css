@@ -22,19 +22,13 @@
     font-size: clamp(2rem, 5vw, 3.2rem);
 }
 
-.watchlist-hero-content > p:last-child {
+.watchlist-hero-content > p:not(.eyebrow) {
     max-width: 600px;
     color: var(--muted);
     line-height: 1.7;
 }
 
-.eyebrow {
-    color: var(--primary);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-}
-
+/* Watchlist sections */
 .watchlist-section,
 .recommendations-section {
     max-width: 1400px;
@@ -44,20 +38,6 @@
 
 .recommendations-section {
     border-top: 1px solid var(--border);
-}
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.section-heading h2 {
-    margin: 0.3rem 0;
-    font-family: "Poppins", sans-serif;
 }
 
 .section-description {
@@ -181,29 +161,7 @@
     text-align: center;
 }
 
-/* Responsive spacing */
-@media (max-width: 500px) {
-    .watchlist-hero {
-        min-height: 230px;
-        padding: 2.5rem 5%;
-    }
-
-    .watchlist-section,
-    .recommendations-section {
-        padding-top: 2rem;
-        padding-bottom: 2rem;
-    }
-
-    .section-heading {
-        align-items: flex-start;
-    }
-}
-
-
-/* ========================================
-   COMPACT WATCHLIST AND RECOMMENDATION CARDS
-======================================== */
-
+/* Compact watchlist and recommendation cards */
 .watchlist-section .title-grid,
 .recommendations-section .title-grid {
     display: grid;
@@ -237,7 +195,7 @@
     object-position: center 25%;
 }
 
-/* More compact card information */
+/* Compact card information */
 .watchlist-section .title-card-content,
 .recommendations-section .title-card-content {
     padding: 0.75rem;
@@ -268,6 +226,34 @@
     margin-top: 0.35rem;
 }
 
+/* Modal-specific poster */
+#modal-content > img:first-child {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: var(--background);
+}
+
+/* Modal action buttons */
+#modal-content button {
+    cursor: pointer;
+}
+
+/* Responsive spacing */
+@media (max-width: 500px) {
+    .watchlist-hero {
+        min-height: 230px;
+        padding: 2.5rem 5%;
+    }
+
+    .watchlist-section,
+    .recommendations-section {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+}
+
 /* Smaller screens */
 @media (max-width: 480px) {
     .watchlist-section .title-grid,
@@ -287,101 +273,8 @@
     }
 }
 
-/* ========================================
-   DETAILS MODAL
-======================================== */
-
-.title-dialog {
-    width: min(900px, calc(100% - 2rem));
-    max-width: 900px;
-    max-height: 90vh;
-    padding: 1.5rem;
-    overflow-y: auto;
-
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
-}
-
-.title-dialog[open] {
-    display: block;
-}
-
-.title-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(4px);
-}
-
-#modal-content {
-    display: grid;
-    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: start;
-}
-
-/* Modal poster */
-#modal-content > img:first-child {
-    width: 100%;
-    max-height: 420px;
-    object-fit: contain;
-    border-radius: 8px;
-    background: var(--background);
-}
-
-/* Modal text */
-#modal-content h2,
-#modal-content h3 {
-    color: var(--text);
-    font-family: "Poppins", sans-serif;
-    margin-top: 0;
-}
-
-#modal-content p {
-    color: var(--muted);
-    line-height: 1.65;
-}
-
-/* Modal close button */
-.title-dialog .modal-close {
-    position: absolute;
-    top: 0.65rem;
-    right: 0.75rem;
-    width: 36px;
-    height: 36px;
-
-    color: var(--text);
-    background: var(--surface-light);
-    border: 1px solid var(--border);
-    border-radius: 50%;
-
-    font-size: 1.4rem;
-    cursor: pointer;
-}
-
-.title-dialog .modal-close:hover {
-    background: #8b3545;
-}
-
-/* Modal action buttons */
-#modal-content button {
-    cursor: pointer;
-}
-
-/* Responsive modal */
+/* Responsive modal poster */
 @media (max-width: 600px) {
-    .title-dialog {
-        padding: 1rem;
-        max-height: 92vh;
-    }
-
-    #modal-content {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
     #modal-content > img:first-child {
         width: min(220px, 75%);
         max-height: 300px;
