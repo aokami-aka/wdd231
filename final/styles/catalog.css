@@ -148,68 +148,6 @@ button:disabled {
     font-size: .9rem;
 }
 
-/* Catalog-specific modal content */
-.dialog-header {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: .8rem 1rem;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    font-weight: 700;
-}
-
-.dialog-header button {
-    border: 0;
-    background: transparent;
-    color: var(--text);
-    font-size: 2rem;
-    cursor: pointer;
-}
-
-.modal-backdrop {
-    min-height: 140px;
-    background-position: center;
-    background-size: cover;
-}
-
-.modal-details {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    padding: 1.2rem;
-}
-
-.modal-poster {
-    width: min(180px, 100%);
-    border-radius: .5rem;
-}
-
-.modal-information h2 {
-    font-family: "Poppins", sans-serif;
-}
-
-.modal-information h3 {
-    margin-bottom: .2rem;
-    color: var(--primary);
-}
-
-.modal-information p {
-    color: var(--muted);
-}
-
-.modal-rating {
-    color: var(--secondary);
-    font-weight: 700;
-}
-
-.modal-information .primary-button {
-    margin-top: 1rem;
-}
-
 @media screen and (min-width: 600px) {
     .filter-row {
         grid-template-columns: auto minmax(120px, 1fr) auto minmax(120px, 1fr);
@@ -221,10 +159,6 @@ button:disabled {
 
     .catalog-section .title-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .modal-details {
-        grid-template-columns: 180px 1fr;
     }
 }
 

@@ -277,14 +277,18 @@ textarea {
     color: var(--muted);
 }
 
-/* Used by the details buttons on the homepage and catalog. */
+
+/* Movie and series details window */
 .title-dialog {
-    position: fixed;
-    width: min(900px, calc(100% - 2rem));
-    max-width: 900px;
+    position: relative;
+    width: min(850px, calc(100% - 2rem));
+    max-width: 850px;
     max-height: 90vh;
-    padding: 1.5rem;
+    margin: auto;
+    padding: 0;
+    overflow-x: hidden;
     overflow-y: auto;
+
     color: var(--text);
     background: var(--surface);
     border: 1px solid var(--border);
@@ -293,54 +297,128 @@ textarea {
 }
 
 .title-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(5px);
 }
 
 #modal-content {
+    display: block;
+}
+
+/* Background artwork */
+.modal-backdrop {
+    position: relative;
+    width: 100%;
+    height: 190px;
+    background-color: var(--surface-light);
+    background-position: center 35%;
+    background-size: cover;
+}
+
+.modal-backdrop::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+        to bottom,
+        rgba(16, 24, 39, 0.05),
+        var(--surface)
+    );
+}
+
+/* Poster and title information */
+.modal-details {
+    position: relative;
+    z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    grid-template-columns: 190px minmax(0, 1fr);
     align-items: start;
-    gap: 1.5rem;
+    gap: 2rem;
+    max-width: 760px;
+    margin: -65px auto 0;
+    padding: 0 2rem 2rem;
 }
 
 #modal-content .modal-poster {
+    display: block;
     width: 100%;
+    max-width: 190px;
     max-height: 420px;
+    margin: 0 auto;
     object-fit: contain;
-    border-radius: 8px;
-}
-
-#modal-content h2,
-#modal-content h3 {
-    color: var(--text);
-    font-family: "Poppins", sans-serif;
-}
-
-#modal-content p {
-    color: var(--muted);
-    line-height: 1.65;
-}
-
-.title-dialog .modal-close {
-    position: sticky;
-    float: right;
-    top: 0;
-    width: 36px;
-    height: 36px;
-    margin-top: -0.5rem;
-    margin-right: -0.5rem;
-    color: var(--text);
     background: var(--surface-light);
     border: 1px solid var(--border);
+    border-radius: 9px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.modal-information {
+    min-width: 0;
+    padding-top: 75px;
+}
+
+.modal-information .eyebrow {
+    margin: 0 0 0.6rem;
+}
+
+.modal-information h2 {
+    margin: 0 0 0.8rem;
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.3;
+}
+
+.modal-information h3 {
+    margin: 1.4rem 0 0.35rem;
+    color: var(--primary);
+    font-family: "Poppins", sans-serif;
+    font-size: 1.05rem;
+}
+
+.modal-information p {
+    margin: 0.4rem 0;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.modal-information .modal-rating {
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+.modal-information .primary-button {
+    margin-top: 1.2rem;
+}
+
+/* Close control */
+.title-dialog .modal-close {
+    position: sticky;
+    top: 0.8rem;
+    z-index: 5;
+    display: grid;
+    float: right;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin: 0.8rem 0.8rem -46px 0;
+
+    color: var(--text);
+    background: rgba(16, 24, 39, 0.85);
+    border: 1px solid var(--border);
     border-radius: 50%;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     cursor: pointer;
 }
 
 .title-dialog .modal-close:hover {
     background: #8b3545;
 }
+
+.title-dialog .modal-close:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
 
 /* Source information and TMDB attribution */
 .attribution-content {
@@ -547,21 +625,49 @@ textarea {
     display: none;
 }
 
+
 @media (max-width: 600px) {
     .title-dialog {
-        padding: 1rem;
+        width: calc(100% - 1.2rem);
+        max-height: 92vh;
+        border-radius: 10px;
     }
 
-    #modal-content {
+    .modal-backdrop {
+        height: 145px;
+    }
+
+    .modal-details {
         grid-template-columns: 1fr;
         gap: 1rem;
+        margin-top: -55px;
+        padding: 0 1.2rem 1.5rem;
+        text-align: center;
     }
 
     #modal-content .modal-poster {
-        width: min(220px, 75%);
+        width: min(165px, 65%);
+        max-width: 165px;
         margin: 0 auto;
     }
+
+    .modal-information {
+        padding-top: 0.3rem;
+    }
+
+    .modal-information h2 {
+        font-size: 1.45rem;
+    }
+
+    .modal-information h3 {
+        margin-top: 1.2rem;
+    }
+
+    .title-dialog .modal-close {
+        margin-right: 0.6rem;
+    }
 }
+
 
 @media (max-width: 360px) {
     .title-grid {
